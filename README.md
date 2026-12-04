@@ -24,6 +24,16 @@ The [HTML source files](interactive_tools/) can also be downloaded and opened lo
 | [Spatial clonal inference using k-NN graphs](src/spatial_clonal_inference_kNN_graphs/README.md) | Determine local barcode enrichment with stratified Monte Carlo randomization; recover, visualize and export multiscale candidate graphs. | [Synthetic demonstration](example_data/spatial_clonal_inference_kNN_graphs/README.md) |
 | [Multiplex Channel Viewer for Fiji](imagej/multiplex_channel_viewer/README.md) | Independently adjust channel visibility, colour, contrast and gamma in multichannel grayscale hyperstacks and render RGB composites. | [Experimental HEK imaging example](example_data/multiplexed_imaging/README.md) |
 
+### Complete experimental PacBio HiFi dataset
+
+The complete PacBio HiFi sequencing dataset from the M222 spleen Polytope experiment comprises two sample replicates (2 and 3), each sequenced twice (A and B), resulting in four FASTQ files.
+
+- [Download the complete PacBio HiFi dataset (DKFZ)](https://hub.dkfz.de/s/k3WN9p4JR3H5NHe)
+- [Dataset description and file names](example_data/pacbio/README.md)
+- [PacBio barcode calling instructions](src/pacbio_barcode_calling/README.md)
+
+A reduced example FASTQ file is also included directly in this repository for testing the barcode decoder.
+
 ## Getting started
 
 Download the repository using **Code → Download ZIP**, or clone it with Git. Extract the complete directory structure so the scripts can find their example data.
