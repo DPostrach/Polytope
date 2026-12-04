@@ -80,7 +80,7 @@ The test compares every read and the barcode summary in the supplied example aga
 
 Expected example: 10,501 reads, 4,854 `PASS`, 39 `PASS_ZERO` (4,893 high-confidence reads in total), and 144 distinct high-confidence barcodes, including barcode 0. These are computational reference values, not independently established biological ground truth. The optional `tests/reference_check.py` is a Python 3 standard-library cross-check that regenerates the reference CSVs and tests the ideal barcode states; it is not needed for the MATLAB workflow.
 
-Native MATLAB execution is required to confirm compatibility and these expected results. The reference checks were run independently in Python during preparation of this module.
+The repository maintainer confirmed that the MATLAB module tests passed. The reference checks were also run independently in Python during preparation. Repeat `testModule` on a new MATLAB installation.
 
 ## Implementation notes
 
