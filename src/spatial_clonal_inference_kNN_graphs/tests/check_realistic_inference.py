@@ -8,7 +8,7 @@ from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from numba import njit
-DATA=Path(__file__).resolve().parents[3]/'example_data'/'spatial_clonal_inference'
+DATA=Path(__file__).resolve().parents[3]/'example_data'/'spatial_clonal_inference_kNN_graphs'
 @njit
 def scan(c,nn,nb):
     n,K=nn.shape; parent=np.arange(n); sizes=np.ones(n,np.int64); maxima=np.ones(nb,np.int64); out=np.empty((K,nb),np.int64); ev=np.empty((n-1,4),np.int64); ne=0

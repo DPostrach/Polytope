@@ -6,7 +6,7 @@ import numpy as np
 from scipy.spatial.distance import cdist
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
-DATA=Path(__file__).resolve().parents[3]/'example_data'/'spatial_clonal_inference'/'validation_fixture'
+DATA=Path(__file__).resolve().parents[3]/'example_data'/'spatial_clonal_inference_kNN_graphs'/'validation_fixture'
 K=100
 SHELLS=[(1,5),(6,10),(11,20),(21,30),(31,50),(51,75),(76,100)]
 def write(name,header,rows):

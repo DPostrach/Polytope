@@ -1,6 +1,6 @@
 function testModule
 % Native MATLAB validation. No external data or Python required.
-here=fileparts(mfilename('fullpath')); data=fullfile(here,'..','..','example_data','spatial_clonal_inference'); fixture=fullfile(data,'validation_fixture');
+here=fileparts(mfilename('fullpath')); data=fullfile(here,'..','..','example_data','spatial_clonal_inference_kNN_graphs'); fixture=fullfile(data,'validation_fixture');
 out=tempname; mkdir(out); cleanup=onCleanup(@()rmdir(out,'s')); %#ok<NASGU>
 R=runSpatialClonalInference(fullfile(fixture,'example_cells.csv'),out,'AnalysisMode','exploratory');
 S=readtable(fullfile(fixture,'expected_shells.csv')); G=readtable(fullfile(fixture,'expected_graph.csv')); E=readtable(fullfile(fixture,'expected_ranks.csv'));

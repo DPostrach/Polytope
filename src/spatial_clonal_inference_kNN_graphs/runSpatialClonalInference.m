@@ -3,7 +3,7 @@ function R=runSpatialClonalInference(inputFile,outputDir,varargin)
 % With no arguments, run the bundled synthetic example in final mode.
 here=fileparts(mfilename('fullpath'));
 if nargin<1||isempty(inputFile)
-    inputFile=fullfile(here,'..','..','example_data','spatial_clonal_inference','example_cells.csv');
+    inputFile=fullfile(here,'..','..','example_data','spatial_clonal_inference_kNN_graphs','example_cells.csv');
     if isempty(varargin), varargin={'AnalysisMode','final'}; end
 end
 if nargin<2||isempty(outputDir), outputDir=fullfile(here,'results'); end
