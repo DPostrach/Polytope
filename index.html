@@ -1,9 +1,35 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polytope Barcode Tools</title>
+<style>
+:root {color-scheme:light; --ink:#192a38; --muted:#4a5b67; --accent:#176c78; --border:#dce4e8;}
+*{box-sizing:border-box} body{margin:0;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f7f9fa} main{max-width:980px;margin:auto;padding:52px 24px} h1{font-size:clamp(2rem,4vw,2.9rem);line-height:1.13;margin:0 0 16px} h2{font-size:1.3rem;margin:36px 0 12px} p{margin:0 0 14px} a{color:var(--accent);text-underline-offset:3px} .kicker{font-size:.8rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:650} .intro{max-width:780px;color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px} article{border:1px solid var(--border);border-radius:8px;background:white;padding:19px} article h3{margin:0 0 8px;font-size:1.05rem} article p{color:var(--muted);font-size:.94rem;margin-bottom:8px} .links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px} figure{margin:12px 0} img{max-width:100%;height:auto;display:block;border-radius:4px} figcaption{font-size:.85rem;color:var(--muted);margin-top:8px} .notice{font-size:.9rem;color:var(--muted);border-left:3px solid var(--border);padding-left:12px} footer{border-top:1px solid var(--border);margin-top:40px;padding-top:16px;font-size:.9rem;color:var(--muted)} a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body><main>
+<p class="kicker">Research software · Polytope</p>
 <h1>Polytope Barcode Tools</h1>
-<p><a href="interactive_tools/polytope_recombination_network.html">Explore the recombination network</a></p>
-<p><a href="interactive_tools/random_Polytope_barcode_generation.html">Open the barcode simulator</a></p>
-</html>
+<p class="intro">Tools for epitope barcode generation, imaging- and sequencing-based barcode calling, spatial clonal inference and multiplexed image visualization. Companion software for <em>Polytope epitope barcoding reveals spatial clonal dynamics of T cell development in vivo</em>.</p>
+<nav class="links" aria-label="Repository links"><a href="https://github.com/DPostrach/Polytope">GitHub repository and documentation</a><a href="https://github.com/DPostrach/Polytope/archive/refs/heads/main.zip">Download repository ZIP</a></nav>
+<h2>Interactive browser tools</h2>
+<div class="grid">
+<article><h3><a href="interactive_tools/polytope_recombination_network.html">Polytope recombination network</a></h3><p>Explore possible barcode states and recombination relationships.</p></article>
+<article><h3><a href="interactive_tools/random_Polytope_barcode_generation.html">Random barcode generation simulator</a></h3><p>Simulate barcode generation and spatial clonal outgrowth.</p></article>
+</div>
+<h2>MATLAB analysis modules</h2>
+<div class="grid">
+<article><h3><a href="https://github.com/DPostrach/Polytope/blob/main/src/simulateColorCodes.m">Barcode generation</a></h3><p>Simulate recombination outcomes.</p></article>
+<article><h3><a href="https://github.com/DPostrach/Polytope/blob/main/src/runGMMPolytope.m">GMM barcode calling</a></h3><p>Call barcodes from per-cell fluorescence intensities. <a href="https://github.com/DPostrach/Polytope/blob/main/example_data/input_for_GMM.csv">Example MFI table</a>.</p></article>
+<article><h3><a href="https://github.com/DPostrach/Polytope/tree/main/src/cell_division_simulation">Cell division and DBSCAN</a></h3><p>Simulate induction and outgrowth, and benchmark spatial clone inference.</p></article>
+<article><h3><a href="https://github.com/DPostrach/Polytope/tree/main/src/pacbio_barcode_calling">PacBio barcode calling</a></h3><p>Decode HiFi FASTQ reads and report barcode counts and QC. <a href="https://github.com/DPostrach/Polytope/tree/main/example_data/pacbio">Example data</a>.</p></article>
+<article><h3><a href="https://github.com/DPostrach/Polytope/tree/main/src/spatial_clonal_inference_kNN_graphs">Spatial clonal inference by k-NN graphs</a></h3><p>Monte Carlo-supported neighbourhood analysis, candidate graph reconstruction and visualization. <a href="https://github.com/DPostrach/Polytope/tree/main/example_data/spatial_clonal_inference_kNN_graphs">Synthetic example</a>.</p></article>
+</div>
+<figure><img src="example_data/spatial_clonal_inference_kNN_graphs/inferred_networks_preview.png" alt="Spatial networks inferred from a synthetic demonstration dataset" loading="lazy"><figcaption>Computationally inferred candidate networks from the synthetic demonstration dataset.</figcaption></figure>
+<p class="notice"><strong>Synthetic demonstration data only.</strong> The spatial example was generated exclusively to demonstrate and validate the computational method. It does not represent experimental observations, biologically meaningful clonal dynamics or any specific biological process. No biological conclusions should be drawn.</p>
+<h2>Fiji / ImageJ</h2>
+<article><h3><a href="https://github.com/DPostrach/Polytope/tree/main/imagej/multiplex_channel_viewer">Multiplex Channel Viewer</a></h3><p>Render multichannel fluorescence hyperstacks with independent channel visibility, colour, contrast and gamma settings.</p><p><a href="https://github.com/DPostrach/Polytope/tree/main/example_data/multiplexed_imaging">Experimental HEK example and documentation</a></p><figure><img src="example_data/multiplexed_imaging/merge.png" alt="Representative merged RGB image from the experimental HEK Polytope hyperstack" loading="lazy"><figcaption>Representative RGB output from experimental HEK imaging data.</figcaption></figure></article>
+<footer><a href="https://github.com/DPostrach/Polytope/blob/main/CITATION.cff">Software citation</a> · <a href="https://github.com/DPostrach/Polytope/blob/main/LICENSE">MIT License</a></footer>
+</main></body></html>
