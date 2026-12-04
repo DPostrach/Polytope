@@ -17,7 +17,7 @@ testModule
 
 This runs deterministic checks of the metrics, elbow selection, per-barcode DBSCAN, degenerate and small barcode groups, simulation interfaces, division, stable barcode inheritance and a small end-to-end simulation. Success prints `Polytope smoke tests passed.`
 
-Then open `runMotilityBenchmark.m`. Set `quickMode = true` for a reduced demonstration (30 starting founders, two motility settings, one repeat per setting), and run the script. Set `quickMode = false` to use the original full benchmark (500 starting founders, 20 motility settings and five repeats each). The full benchmark generates 100 post-induction simulations plus three visualizations, and may take substantially longer. To save a CSV and MAT file, set `saveResults = true`; outputs go into the ignored `results/` directory. No files are overwritten unless saving is enabled.
+Then open `runMotilityBenchmark.m`. Set `quickMode = true` for a reduced demonstration (30 starting founders, two motility settings, one repeat per setting), and run the script. Set `quickMode = false` to use the full-size benchmark (500 starting founders, 20 motility settings and five repeats each). The full benchmark generates 100 post-induction simulations plus three visualizations, and may take substantially longer. To save a CSV and MAT file, set `saveResults = true`; outputs go into the ignored `results/` directory. No files are overwritten unless saving is enabled.
 
 ```matlab
 runMotilityBenchmark
@@ -32,9 +32,9 @@ runMotilityBenchmark
 
 ### Original analysis and small groups
 
-`legacySmallGroups = true` (default) retains the original benchmark behavior: groups with fewer than five cells (when `kNN=4`) are skipped by the elbow calculation and keep label 0. Because only -1 is excluded from evaluation, all these cells are counted as one inferred cluster, even across barcodes. This can affect metrics. The default retains this behavior for reproduction of the supplied script, **not** as a recommendation for new analyses.
+`legacySmallGroups = true` (optional original-analysis setting) retains the original benchmark behavior: groups with fewer than five cells (when `kNN=4`) are skipped by the elbow calculation and keep label 0. Because only -1 is excluded from evaluation, all these cells are counted as one inferred cluster, even across barcodes. This can affect metrics. This option retains the original behavior for comparison with the supplied script, **not** as a recommendation for new analyses.
 
-Set `legacySmallGroups = false` to mark these cells as unassigned/noise (-1) and exclude them from agreement metrics. Report the setting together with the noise fraction when comparing results. Both modes also reject nonfinite or nonpositive epsilon values, avoiding DBSCAN errors on degenerate coordinates. A zero-epsilon group was not handled explicitly in the original script.
+The current script defaults to `legacySmallGroups = false` to mark these cells as unassigned/noise (-1) and exclude them from agreement metrics. Report the setting together with the noise fraction when comparing results. Both modes also reject nonfinite or nonpositive epsilon values, avoiding DBSCAN errors on degenerate coordinates. A zero-epsilon group was not handled explicitly in the original script.
 
 ### Other original implementation details
 
@@ -66,4 +66,4 @@ The main script consolidates duplicated elbow/DBSCAN code, uses paths relative t
 
 ## Validation status
 
-Static dependency review and independent numerical checks were performed. The contingency pair counts matched explicit enumeration in 1,000 randomized Python comparisons; an independent elbow/DBSCAN fixture was also checked. These checks do **not** constitute execution of the MATLAB code. The MATLAB smoke tests and a full original-vs-refactored benchmark comparison must be run in MATLAB before claiming runtime verification or numerical reproduction of manuscript figures.
+Static dependency review and independent numerical checks were performed. The contingency pair counts matched explicit enumeration in 1,000 randomized Python comparisons; an independent elbow/DBSCAN fixture was also checked. These checks do **not** constitute execution of the MATLAB code. The repository maintainer confirmed that the MATLAB smoke tests passed. A full original-vs-refactored benchmark comparison has not been independently verified here; exact reproduction of the manuscript figures should not be inferred from the smoke tests. For the original small-group convention, set `legacySmallGroups = true` explicitly.
